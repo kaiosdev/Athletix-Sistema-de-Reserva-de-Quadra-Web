@@ -54,6 +54,13 @@ Limite: no máximo 2 cartões em andamento por pessoa.
 | B-04 | `schema.sql` com tabelas, trigger e dados iniciais | Kaio |
 | B-05 | Servidor Express e conexão com o PostgreSQL | Kaio |
 | B-03 | Rotas de autenticação, quadras, usuários e reservas (release 0.4.0) | Kaio |
+| F-01 | Base do front: `global.css`, menu e cliente da API em JavaScript | Matheus |
+| F-02 | Tela de login e cadastro, guardando o token e com botão de sair | Matheus |
+| F-03 | Tela de quadras: listagem para todos, cadastro, foto e edição para o administrador | Matheus |
+| F-04 | Tela de reservas: calendário, disponibilidade, listagem, filtros e cancelamento | Matheus |
+| F-05 | Responsividade das telas | Matheus |
+
+
 
 ## Git Flow
 
