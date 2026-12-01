@@ -1,8 +1,11 @@
 const express = require('express');
 const router = express.Router();
+
+// B-01: valida o :id antes de chegar nas rotas
+router.param('id', validarId);
 const pool = require('../../db');
 const { dataValida } = require('../../utils/date');
-const { autenticar, exigirAdmin } = require('../../utils/auth');
+const { autenticar, exigirAdmin, validarId } = require('../../utils/auth');
 
 function formatar(q) {
     return {
