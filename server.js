@@ -8,7 +8,7 @@ const config = require('./config');
 const app = express();
 
 // camada de rede
-// Cadastro/edição de quadras carrega a foto em Base64 dentro do JSON: limite maior só nesta rota.
+// a foto da quadra vai dentro do json, por isso o limite maior nesta rota
 app.use('/api/quadras', express.json({ limit: '5mb' }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -19,12 +19,12 @@ app.use('/api/usuarios', require('./microservices/usuarios/routes'));
 app.use('/api/quadras', require('./microservices/quadras/routes'));
 app.use('/api/reservas', require('./microservices/reservas/routes'));
 
-// rota inexistente na API
+// rota que nao existe
 app.use('/api', (req, res) => {
     res.status(404).json({ erro: 'Rota não encontrada.' });
 });
 
-// tratamento de erros: sempre responde JSON (o front usa resp.json() para ler a mensagem)
+// tratamento de erros respondendo em json
 app.use((err, req, res, next) => {
     if (err.type === 'entity.too.large') {
         return res.status(413).json({ erro: 'Os dados enviados são grandes demais. Escolha uma foto menor.' });

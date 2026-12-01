@@ -1,4 +1,4 @@
-/* CAMADA DE DADOS REAL: conectada ao backend Express + PostgreSQL (/api/*) */
+// funções que buscam os dados na api
 const SESSAO = 'atletix_sessao';
 const HORARIOS = ['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
 const MODALIDADES = ['Vôlei','Basquete','Futsal','Futebol Society','Tênis'];
@@ -14,7 +14,7 @@ function parseDescricao(desc=''){
   const ativa = !texto.startsWith('[INATIVA]');
   if(!ativa) texto = texto.replace(/^\[INATIVA\]\s*/,'');
 
-  // Só aceita data URL de imagem em Base64 (evita injetar conteúdo arbitrário no atributo src)
+  // só aceita imagem em base64
   let imagem = '';
   const mImg = texto.match(/^Img:\s*([^|]+)\|\s*([\s\S]*)$/i);
   if(mImg){
@@ -29,10 +29,10 @@ function parseDescricao(desc=''){
 }
 
 
-// Formato gravado na coluna `descricao`: [INATIVA] Img: <base64> | Local: <local> | <texto>
+// na coluna descricao fica salvo: [INATIVA] Img: ... | Local: ... | texto
 function montarDescricao({imagem, local, texto, ativa=true}){
   const img = (imagem||'').trim();
-  const loc = (local||'').replace(/\|/g,'-').trim(); // "|" é o separador do formato
+  const loc = (local||'').replace(/\|/g,'-').trim(); // o | separa as partes
   const meta = (IMAGEM_VALIDA.test(img) ? `Img: ${img} | ` : '') + (loc ? `Local: ${loc} | ` : '');
   return (ativa ? '' : '[INATIVA] ') + meta + (texto||'').trim();
 }
@@ -58,7 +58,7 @@ function formatarQuadra(q){
     descricao: q.descricao,
     imagem: meta.imagem,
     local: meta.local,
-    // Linha de apoio do card: só mostra o que existe no banco (sem endereço inventado)
+    // texto que aparece embaixo do nome da quadra
     subtitulo: [meta.local ? '📍 ' + meta.local : '', q.tamanho || ''].filter(Boolean).join(' · '),
     descricaoLimpa: meta.texto,
     ativa: meta.ativa
@@ -72,7 +72,7 @@ function formatarReserva(r){
     usuarioNome: r.usuarioNome || '',
     quadraId: r.quadraId,
     quadraNome: r.quadraNome || '',
-    quadraLocal: '', // a rota de reservas não retorna a descrição da quadra; reservas.js completa a partir de /api/quadras
+    quadraLocal: '', // o local é preenchido depois no reservas.js
     modalidade: r.modalidade || '',
     data: String(r.data).slice(0, 10),
     horaInicio: String(r.horaInicio).slice(0, 5),
@@ -82,7 +82,7 @@ function formatarReserva(r){
   };
 }
 
-// Helper central de requisições HTTP com token Bearer automático
+// função que faz as requisições enviando o token
 async function api(rota, opcoes = {}){
   const sessao = Dados.usuarioAtual();
   const headers = { 'Content-Type': 'application/json', ...(opcoes.headers || {}) };

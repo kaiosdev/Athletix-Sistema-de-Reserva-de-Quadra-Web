@@ -1,4 +1,4 @@
-/* Área do cliente: consulta, filtros, regra de cancelamento (2h de antecedência) e histórico */
+// minhas reservas, o cancelamento só vale com 2 horas de antecedência
 let minhas = [], filtro = '';
 
 function podeCancelar(r){
@@ -64,7 +64,7 @@ function desenhar(){
 
 async function carregar(){
   minhas = await Dados.listarReservas({usuarioId: usuario.id});
-  // A localização vem do cadastro da quadra (banco); se a quadra não tiver, nada é exibido
+  // mostra o local da quadra se tiver
   const porId = {};
   (await Dados.listarQuadras({incluirInativas: true})).forEach(q => { porId[q.id] = q.local; });
   minhas.forEach(r => { r.quadraLocal = porId[r.quadraId] || ''; });

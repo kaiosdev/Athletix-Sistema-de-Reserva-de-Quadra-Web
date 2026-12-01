@@ -1,4 +1,4 @@
-/* Página inicial: pesquisa por nome/localização e filtros (modalidade, faixa de preço, livre hoje) */
+// página inicial com a busca e os filtros
 let quadras = [], livresHoje = {}, modalidade = 'Todas';
 const FAIXAS = {
   '': Array(0, 1e9),

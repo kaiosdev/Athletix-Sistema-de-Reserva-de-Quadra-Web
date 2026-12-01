@@ -1,12 +1,12 @@
-/* Detalhes da quadra + calendário de disponibilidade + seleção de intervalo contínuo + revisão */
+// página da quadra com calendário e horários
 const idQuadra = new URLSearchParams(location.search).get('id');
 const hoje = fmtISO(new Date());
-const POUCOS = 3; // até 3 horários livres = "poucos horários" (amarelo)
+const POUCOS = 3; // com 3 horários ou menos fica amarelo
 
 let quadra, reservas = [], mes = new Date(), diaSel = null, horasSel = [];
 mes.setDate(1);
 
-// Verifica se o bloco de 1h [h, h+1h] sobrepõe alguma reserva ativa no dia
+// verifica se o horário já está reservado
 function horarioOcupado(dia, h){
   const ini = paraMinutos(h), fim = ini + 60;
   return reservas.some(r =>
@@ -15,7 +15,7 @@ function horarioOcupado(dia, h){
   );
 }
 
-// Classifica cada slot do dia: 'ocupado' | 'indisponivel' | 'livre'
+// diz se cada horário está livre, ocupado ou indisponível
 function estadoHorario(dia, h){
   if(horarioOcupado(dia, h)) return 'ocupado';
   const agora = new Date().toTimeString().slice(0, 5);
@@ -100,7 +100,7 @@ async function carregarReservas(){
 $('#ant').onclick = () => { mes.setMonth(mes.getMonth()-1); desenharCalendario(); };
 $('#prox').onclick = () => { mes.setMonth(mes.getMonth()+1); desenharCalendario(); };
 
-// Clique no calendário: informa o motivo se o dia estiver indisponível ou lotado (Heurística 1 e 9)
+// ao clicar no dia avisa se não tiver horário
 $('#cal').onclick = e => {
   const b = e.target.closest('[data-dia]');
   if(!b) return;
@@ -113,7 +113,7 @@ $('#cal').onclick = e => {
   redesenhar();
 };
 
-// Seleção inteligente de horários contínuos (ex: 18:00 + 19:00 = 18:00 às 20:00)
+// permite escolher horários seguidos, ex: 18:00 às 20:00
 $('#horas').onclick = e => {
   const b = e.target.closest('[data-hora]');
   if(!b) return;

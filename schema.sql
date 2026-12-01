@@ -1,7 +1,6 @@
--- Athletix Web - Esquema do banco PostgreSQL
--- Uso: crie o banco `athletix_web` e execute este script nele.
+-- banco de dados do Athletix
 
--- Extensão do próprio PostgreSQL usada para criptografar senhas
+-- extensão usada para criptografar as senhas
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 DROP TABLE IF EXISTS sessoes CASCADE;
@@ -19,7 +18,7 @@ CREATE TABLE usuarios (
     data_cadastro  TIMESTAMP    NOT NULL DEFAULT NOW()
 );
 
--- Sessões de login: o token é gerado pelo banco e expira em 8 horas
+-- tabela das sessões de login, o token vale por 8 horas
 CREATE TABLE sessoes (
     token       UUID      PRIMARY KEY DEFAULT gen_random_uuid(),
     usuario_id  INT       NOT NULL REFERENCES usuarios (id) ON DELETE CASCADE,
@@ -52,8 +51,8 @@ CREATE TABLE reservas (
 CREATE INDEX idx_reservas_quadra_data ON reservas (quadra_id, data);
 CREATE INDEX idx_reservas_usuario ON reservas (usuario_id);
 
--- Regra de negócio reforçada no banco: impede choque de horário
--- entre reservas ATIVAS da mesma quadra no mesmo dia.
+-- não deixa ter duas reservas ativas no mesmo horário
+-- na mesma quadra e no mesmo dia
 CREATE OR REPLACE FUNCTION func_valida_choque_horario()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -77,7 +76,7 @@ CREATE TRIGGER trg_valida_choque_horario
 BEFORE INSERT OR UPDATE ON reservas
 FOR EACH ROW EXECUTE FUNCTION func_valida_choque_horario();
 
--- Dados iniciais de exemplo (quadras). O administrador é criado com:
+-- quadras de exemplo. para criar o administrador use:
 --   npm run criar-admin
 INSERT INTO quadras (nome, modalidade, tamanho, valor_hora, descricao) VALUES
     ('Quadra 1', 'Futsal',   '40x20 m', 80.00, 'Quadra coberta com piso de alta resistência'),
