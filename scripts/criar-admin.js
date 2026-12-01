@@ -1,5 +1,5 @@
-// Cria (ou promove) um usuário administrador.
-// Uso: npm run criar-admin -- "Nome" email@exemplo.com senha123
+// cria o usuario administrador
+// como usar: npm run criar-admin -- "Nome" email@exemplo.com senha123
 const pool = require('../db');
 
 async function main() {

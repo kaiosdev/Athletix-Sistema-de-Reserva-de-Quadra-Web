@@ -7,7 +7,7 @@ function formatarUsuario(u) {
     return { id: u.id, nome: u.nome, email: u.email, perfil: u.perfil };
 }
 
-// Cria uma sessão no banco e retorna o token gerado
+// cria a sessao no banco e devolve o token
 async function criarSessao(usuarioId) {
     const { rows } = await pool.query(
         'INSERT INTO sessoes (usuario_id) VALUES ($1) RETURNING token',
@@ -16,7 +16,7 @@ async function criarSessao(usuarioId) {
     return rows[0].token;
 }
 
-// POST /api/auth/cadastro  (sempre cria perfil "cliente")
+// POST /api/auth/cadastro (cria sempre como cliente)
 router.post('/cadastro', async (req, res) => {
     try {
         const { nome, email, senha } = req.body;
@@ -29,7 +29,7 @@ router.post('/cadastro', async (req, res) => {
         if (String(senha).length < 6) {
             return res.status(400).json({ erro: 'A senha deve ter pelo menos 6 caracteres.' });
         }
-        // crypt + gen_salt: a senha é gravada como hash, nunca em texto puro
+        // o crypt grava a senha criptografada no banco
         const { rows } = await pool.query(
             `INSERT INTO usuarios (nome, email, senha_hash)
              VALUES ($1, $2, crypt($3, gen_salt('bf')))
@@ -53,7 +53,7 @@ router.post('/login', async (req, res) => {
         if (!email || !senha) {
             return res.status(400).json({ erro: 'E-mail e senha são obrigatórios.' });
         }
-        // crypt com o hash salvo reproduz o mesmo hash se a senha estiver correta
+        // compara a senha digitada com a senha criptografada
         const { rows } = await pool.query(
             `SELECT id, nome, email, perfil FROM usuarios
              WHERE email = $1 AND senha_hash = crypt($2, senha_hash)`,

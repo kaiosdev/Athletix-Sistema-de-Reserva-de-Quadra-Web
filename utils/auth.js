@@ -1,7 +1,7 @@
 const pool = require('../db');
 
-// Lê o token do cabeçalho Authorization: Bearer <token>
-// Retorna null se não existir ou não tiver o formato de um UUID
+// pega o token que vem no cabeçalho da requisição
+// se não vier ou estiver no formato errado retorna null
 function lerToken(req) {
     const [tipo, token] = (req.headers.authorization || '').split(' ');
     const formatoUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -9,7 +9,7 @@ function lerToken(req) {
     return token;
 }
 
-// Exige uma sessão válida (não expirada) na tabela sessoes
+// verifica se o usuario esta logado olhando a tabela sessoes
 async function autenticar(req, res, next) {
     try {
         const token = lerToken(req);
@@ -32,7 +32,7 @@ async function autenticar(req, res, next) {
     }
 }
 
-// Exige perfil de administrador (usar depois de autenticar)
+// só deixa passar se for administrador
 function exigirAdmin(req, res, next) {
     if (!req.usuario || req.usuario.perfil !== 'admin') {
         return res.status(403).json({ erro: 'Acesso restrito ao administrador.' });
@@ -40,4 +40,12 @@ function exigirAdmin(req, res, next) {
     next();
 }
 
-module.exports = { autenticar, exigirAdmin, lerToken };
+// confere se o id da rota é um numero
+function validarId(req, res, next, id) {
+    if (!/^[1-9]\d*$/.test(id) || Number(id) > 2147483647) {
+        return res.status(400).json({ erro: 'O id informado deve ser um número inteiro positivo.' });
+    }
+    next();
+}
+
+module.exports = { autenticar, exigirAdmin, lerToken, validarId };

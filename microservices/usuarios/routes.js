@@ -2,9 +2,12 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../../db');
 const { dataBR } = require('../../utils/date');
-const { autenticar, exigirAdmin } = require('../../utils/auth');
+const { autenticar, exigirAdmin, validarId } = require('../../utils/auth');
 
-// Todas as rotas de usuários são restritas ao administrador
+// valida o id antes de chegar nas rotas
+router.param('id', validarId);
+
+// somente o administrador acessa essas rotas
 router.use(autenticar, exigirAdmin);
 
 function formatar(u) {
@@ -57,7 +60,7 @@ router.post('/', async (req, res) => {
     }
 });
 
-// PUT /api/usuarios/:id  (senha opcional)
+// PUT /api/usuarios/:id
 router.put('/:id', async (req, res) => {
     try {
         const { nome, email, senha, perfil } = req.body;
@@ -67,14 +70,14 @@ router.put('/:id', async (req, res) => {
         if (!['cliente', 'admin'].includes(perfil)) {
             return res.status(400).json({ erro: 'Perfil inválido.' });
         }
-        // Evita que o admin remova o próprio acesso de administrador
+        // o admin não pode tirar o proprio acesso
         if (Number(req.params.id) === req.usuario.id && perfil !== 'admin') {
             return res.status(400).json({ erro: 'Você não pode remover seu próprio perfil de administrador.' });
         }
         if (senha && String(senha).length < 6) {
             return res.status(400).json({ erro: 'A senha deve ter pelo menos 6 caracteres.' });
         }
-        // Sem nova senha, crypt recebe NULL e o COALESCE mantém o hash atual
+        // se não mandar senha nova continua a antiga
         const { rows } = await pool.query(
             `UPDATE usuarios
              SET nome = $1, email = $2, perfil = $3,

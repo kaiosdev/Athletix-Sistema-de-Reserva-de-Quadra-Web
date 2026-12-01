@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../../db');
 const { dataValida } = require('../../utils/date');
-const { autenticar, exigirAdmin } = require('../../utils/auth');
+const { autenticar, exigirAdmin, validarId } = require('../../utils/auth');
+
+// valida o id antes de chegar nas rotas
+router.param('id', validarId);
 
 function formatar(q) {
     return {
@@ -15,7 +18,7 @@ function formatar(q) {
     };
 }
 
-// Valida os campos de uma quadra; retorna mensagem de erro ou null
+// confere os campos da quadra
 function validar(body) {
     const { nome, modalidade, valorHora } = body;
     if (!nome || !modalidade || valorHora === undefined || valorHora === '') {
@@ -27,7 +30,7 @@ function validar(body) {
     return null;
 }
 
-// GET /api/quadras  (qualquer usuário logado)
+// GET /api/quadras
 router.get('/', autenticar, async (req, res) => {
     try {
         const { rows } = await pool.query('SELECT * FROM quadras ORDER BY nome');
@@ -38,7 +41,7 @@ router.get('/', autenticar, async (req, res) => {
 });
 
 // GET /api/quadras/:id/disponibilidade?data=AAAA-MM-DD
-// Retorna os períodos já ocupados da quadra na data informada
+// mostra os horarios ocupados da quadra no dia escolhido
 router.get('/:id/disponibilidade', autenticar, async (req, res) => {
     try {
         const { data } = req.query;
@@ -72,7 +75,7 @@ router.get('/:id', autenticar, async (req, res) => {
     }
 });
 
-// POST /api/quadras  (admin)
+// POST /api/quadras (somente admin)
 router.post('/', autenticar, exigirAdmin, async (req, res) => {
     try {
         const erro = validar(req.body);
@@ -92,7 +95,7 @@ router.post('/', autenticar, exigirAdmin, async (req, res) => {
     }
 });
 
-// PUT /api/quadras/:id  (admin)
+// PUT /api/quadras/:id (somente admin)
 router.put('/:id', autenticar, exigirAdmin, async (req, res) => {
     try {
         const erro = validar(req.body);
@@ -113,14 +116,14 @@ router.put('/:id', autenticar, exigirAdmin, async (req, res) => {
     }
 });
 
-// DELETE /api/quadras/:id  (admin)
+// DELETE /api/quadras/:id (somente admin)
 router.delete('/:id', autenticar, exigirAdmin, async (req, res) => {
     try {
         const { rowCount } = await pool.query('DELETE FROM quadras WHERE id = $1', [req.params.id]);
         if (rowCount === 0) return res.status(404).json({ erro: 'Quadra não encontrada.' });
         res.json({ ok: true });
     } catch (err) {
-        // 23001 = restrict_violation (ON DELETE RESTRICT); 23503 = foreign_key_violation
+        // erro do banco quando a quadra ainda tem reservas
         if (err.code === '23001' || err.code === '23503') {
             return res.status(409).json({ erro: 'Não é possível excluir: existem reservas para esta quadra.' });
         }

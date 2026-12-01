@@ -1,10 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../../db');
-const { dataBR, paraMinutos, horaValida, dataValida, hoje } = require('../../utils/date');
-const { autenticar, exigirAdmin } = require('../../utils/auth');
+const { dataBR, paraMinutos, horaValida, dataValida, hoje, agora } = require('../../utils/date');
+const { autenticar, exigirAdmin, validarId } = require('../../utils/auth');
 
-// Todas as rotas de reservas exigem login
+// valida o id antes de chegar nas rotas
+router.param('id', validarId);
+
+// precisa estar logado para usar as reservas
 router.use(autenticar);
 
 const SELECT_RESERVAS = `
@@ -35,7 +38,7 @@ function formatar(r) {
     };
 }
 
-// Valida data/horários; retorna mensagem de erro ou null
+// confere a data e os horarios
 function validarPeriodo({ data, horaInicio, horaFim }) {
     if (!data || !horaInicio || !horaFim) {
         return 'Data, horário de início e horário de fim são obrigatórios.';
@@ -46,10 +49,14 @@ function validarPeriodo({ data, horaInicio, horaFim }) {
         return 'O horário de fim deve ser posterior ao horário de início.';
     }
     if (data < hoje()) return 'Não é possível reservar em uma data passada.';
+    // se for hoje não pode reservar um horario que já passou
+    if (data === hoje() && paraMinutos(horaInicio) <= paraMinutos(agora())) {
+        return 'Não é possível reservar em um horário que já passou.';
+    }
     return null;
 }
 
-// Regra de negócio: existe reserva ativa na mesma quadra/data com horário sobreposto?
+// verifica se já tem reserva nesse horario
 async function existeConflito(quadraId, data, horaInicio, horaFim, ignorarId) {
     const { rows } = await pool.query(
         `SELECT 1 FROM reservas
@@ -62,7 +69,7 @@ async function existeConflito(quadraId, data, horaInicio, horaFim, ignorarId) {
     return rows.length > 0;
 }
 
-// Valor total = horas reservadas x valor por hora da quadra
+// calcula o valor: horas vezes o valor da quadra
 function calcularValor(valorHora, horaInicio, horaFim) {
     const horas = (paraMinutos(horaFim) - paraMinutos(horaInicio)) / 60;
     return Math.round(Number(valorHora) * horas * 100) / 100;
@@ -70,7 +77,7 @@ function calcularValor(valorHora, horaInicio, horaFim) {
 
 const MSG_CONFLITO = 'Choque de horário: a quadra já está reservada neste período.';
 
-// Busca uma reserva e confere se o usuário logado pode mexer nela
+// busca a reserva e confere se o usuario pode mexer nela
 async function buscarPermitida(req, res) {
     const { rows } = await pool.query(SELECT_RESERVAS + ' WHERE r.id = $1', [req.params.id]);
     if (rows.length === 0) {
@@ -84,8 +91,8 @@ async function buscarPermitida(req, res) {
     return rows[0];
 }
 
-// GET /api/reservas?data=&quadraId=&usuarioId=&status=
-// Admin vê todas; cliente vê apenas as próprias.
+// GET /api/reservas (com filtros)
+// o admin vê todas e o cliente só as dele
 router.get('/', async (req, res) => {
     try {
         const condicoes = [];
@@ -125,7 +132,7 @@ router.get('/', async (req, res) => {
     }
 });
 
-// GET /api/reservas/minhas  (histórico do próprio usuário)
+// GET /api/reservas/minhas
 router.get('/minhas', async (req, res) => {
     try {
         const { rows } = await pool.query(
@@ -148,7 +155,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-// POST /api/reservas  (admin pode informar usuarioId; cliente reserva para si)
+// POST /api/reservas
 router.post('/', async (req, res) => {
     try {
         const { quadraId, data, horaInicio, horaFim } = req.body;
@@ -182,7 +189,7 @@ router.post('/', async (req, res) => {
     }
 });
 
-// PUT /api/reservas/:id  (dono ou admin; apenas reservas ativas)
+// PUT /api/reservas/:id
 router.put('/:id', async (req, res) => {
     try {
         const atual = await buscarPermitida(req, res);
@@ -217,7 +224,7 @@ router.put('/:id', async (req, res) => {
     }
 });
 
-// PATCH /api/reservas/:id/cancelar  (dono ou admin)
+// PATCH /api/reservas/:id/cancelar
 router.patch('/:id/cancelar', async (req, res) => {
     try {
         const atual = await buscarPermitida(req, res);
@@ -233,7 +240,7 @@ router.patch('/:id/cancelar', async (req, res) => {
     }
 });
 
-// DELETE /api/reservas/:id  (admin: exclusão definitiva)
+// DELETE /api/reservas/:id (somente admin)
 router.delete('/:id', exigirAdmin, async (req, res) => {
     try {
         const { rowCount } = await pool.query('DELETE FROM reservas WHERE id = $1', [req.params.id]);
