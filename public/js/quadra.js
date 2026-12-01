@@ -199,7 +199,7 @@ $('#enviar').onclick = async e => {
     $('#conteudo').innerHTML = '<div class="painel"><h1>Quadra indisponível</h1><p>Esta quadra não existe ou está temporariamente desativada. <a href="../index.html"><u>Ver quadras disponíveis</u></a></p></div>';
     return;
   }
-  document.title = quadra.nome + ' · Atletix';
+  document.title = quadra.nome + ' · Athletix';
   $('#migalha').textContent = quadra.nome;
   $('#capa').innerHTML = imagemQuadra(quadra);
   $('#info').innerHTML = `
