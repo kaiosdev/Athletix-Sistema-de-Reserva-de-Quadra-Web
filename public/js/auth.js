@@ -31,9 +31,9 @@ function montarLayout(){
   }
   const marca = '<svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="4" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 4v18" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   if(document.body.dataset.layout !== 'admin'){
-    document.body.insertAdjacentHTML('afterbegin', `<header class="topo"><div class="container"><a class="logo" href="${BASE}index.html">${marca}Atletix</a><nav aria-label="Principal">${nav}</nav></div></header>`);
+    document.body.insertAdjacentHTML('afterbegin', `<header class="topo"><div class="container"><a class="logo" href="${BASE}index.html">${marca}Athletix</a><nav aria-label="Principal">${nav}</nav></div></header>`);
   }
-  document.body.insertAdjacentHTML('beforeend', '<footer>Atletix · Sistema de Reserva de Quadras Esportivas</footer><div id="aviso" role="status" hidden></div><dialog id="dlg-conf"><form method="dialog"><h2 id="conf-t"></h2><p id="conf-x" class="mut"></p><div class="acoes"><button class="btn" value="cancel">Voltar</button><button class="btn solido" id="conf-ok" value="ok"></button></div></form></dialog>');
+  document.body.insertAdjacentHTML('beforeend', '<footer>Athletix · Sistema de Reserva de Quadras Esportivas</footer><div id="aviso" role="status" hidden></div><dialog id="dlg-conf"><form method="dialog"><h2 id="conf-t"></h2><p id="conf-x" class="mut"></p><div class="acoes"><button class="btn" value="cancel">Voltar</button><button class="btn solido" id="conf-ok" value="ok"></button></div></form></dialog>');
   $('#sair')?.addEventListener('click', () => { Dados.sair(); location.href = BASE + 'index.html'; });
 }
 
