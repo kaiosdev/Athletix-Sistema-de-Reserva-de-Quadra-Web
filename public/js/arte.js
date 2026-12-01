@@ -1,4 +1,4 @@
-/* Ilustrações vetoriais das modalidades + suporte a fotografia real cadastrada pelo admin */
+// desenho de cada modalidade ou a foto da quadra
 function arteQuadra(mod){
   const paleta = {
     'Futsal': ['#0b4f8a', '#1565c0'],

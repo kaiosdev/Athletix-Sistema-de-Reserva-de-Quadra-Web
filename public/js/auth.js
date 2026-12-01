@@ -1,4 +1,4 @@
-/* Layout compartilhado (cabeçalho/rodapé), utilitários, guarda de acesso e formulários de login/cadastro */
+// cabeçalho, rodapé, login e cadastro
 const BASE = document.body.dataset.base || '';
 const $ = s => document.querySelector(s);
 const brl = v => Number(v).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
@@ -15,7 +15,7 @@ function aviso(msg, erro){
   aviso.t = setTimeout(() => a.hidden = true, 3600);
 }
 
-// Guarda de acesso: páginas com data-perfil exigem login com esse perfil
+// páginas com data-perfil precisam de login
 const usuario = Dados.usuarioAtual(), exige = document.body.dataset.perfil;
 if(exige && (!usuario || usuario.perfil !== exige)) location.replace(BASE + 'login.html');
 
@@ -37,7 +37,7 @@ function montarLayout(){
   $('#sair')?.addEventListener('click', () => { Dados.sair(); location.href = BASE + 'index.html'; });
 }
 
-// Diálogo de confirmação para ações destrutivas; resolve true se o usuário confirmar
+// pergunta se o usuario tem certeza antes de excluir
 function confirmar(titulo, texto, rotulo){
   return new Promise(res => {
     const d = $('#dlg-conf');
@@ -52,14 +52,14 @@ function confirmar(titulo, texto, rotulo){
 
 montarLayout();
 
-// Redireciona preservando a quadra onde o usuário estava antes do login
+// depois do login volta para a quadra que estava vendo
 function redirecionarAposLogin(u){
   const ret = sessionStorage.getItem('atletix_retorno');
   sessionStorage.removeItem('atletix_retorno');
   location.href = u.perfil === 'admin' ? BASE + 'pages/admin.html' : (ret || BASE + 'index.html');
 }
 
-// Login e cadastro (só atuam nas páginas que têm os formulários)
+// login e cadastro
 const emailOk = e => /^\S+@\S+\.\S+$/.test(e);
 
 $('#ver')?.addEventListener('click', e => {

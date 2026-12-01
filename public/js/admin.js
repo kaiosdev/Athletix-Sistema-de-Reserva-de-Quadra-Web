@@ -1,4 +1,4 @@
-/* Painel administrativo: KPIs, gestão de quadras (com ativar/desativar), reservas e usuários */
+// painel do administrador
 let quadras = [], reservas = [], usuarios = [];
 
 function abrirAba(id){
@@ -124,23 +124,23 @@ async function tudo(){
   desenharUsuarios();
 }
 
-// Redimensiona e comprime a foto escolhida para caber leve no banco sem alterar o backend
+// diminui o tamanho da foto antes de salvar
 function comprimirImagem(arquivo){
   return new Promise((resolve, reject) => {
     const leitor = new FileReader();
     leitor.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const maxL = 960; // largura suficiente para card e página de detalhes
+        const maxL = 960; // largura maxima da foto
         const escala = Math.min(1, maxL / img.width);
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * escala);
         canvas.height = Math.round(img.height * escala);
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fff'; // PNG transparente não vira fundo preto no JPEG
+        ctx.fillStyle = '#fff'; // fundo branco para imagem transparente
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        // Reduz a qualidade até caber no limite aceito pelo servidor (~500 KB)
+        // vai diminuindo a qualidade até a foto ficar pequena
         for(const qualidade of [0.78, 0.65, 0.52, 0.4]){
           const dataUrl = canvas.toDataURL('image/jpeg', qualidade);
           if(dataUrl.length <= 600000) return resolve(dataUrl);
@@ -186,7 +186,7 @@ $('#fq-preview').onclick = e => {
   }
 };
 
-// --- Modal Quadra ---
+// janela de cadastro da quadra
 function modalQuadra(q){
   $('#fq-titulo').textContent = q ? 'Editar quadra' : 'Nova quadra';
   $('#fq-id').value = q ? q.id : '';
@@ -269,7 +269,7 @@ $('#q-lista').onclick = async e => {
   }
 };
 
-// --- Ações Reservas ---
+// ações das reservas
 $('#r-lista').onclick = async e => {
   const canc = e.target.dataset.cancr, ex = e.target.dataset.exr;
   if(canc){
@@ -288,7 +288,7 @@ $('#r-lista').onclick = async e => {
   }
 };
 
-// --- Modal Usuário ---
+// janela de cadastro do usuario
 function modalUsuario(u){
   $('#fu-titulo').textContent = u ? 'Editar usuário' : 'Novo usuário';
   $('#fu-id').value = u ? u.id : '';

@@ -1,4 +1,4 @@
-/* Atletix - design system compartilhado (tokens, componentes e layout) */
+/* estilos usados em todas as telas */
 :root{--marinho:#0e1d33;--verde:#0b7a44;--verde-v:#16a34a;--verde-c:#dff5e8;--amar:#f2b100;--amar-c:#fff3cc;--verm:#c62828;--verm-c:#fde4e1;--azul:#1d4ed8;--cinza:#f4f6f9;--borda:#e3e8ef;--txt:#162131;--mut:#5b6879;--r:16px;--sombra:0 1px 2px rgba(14,29,51,.06),0 8px 24px rgba(14,29,51,.07)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--cinza)}
@@ -12,7 +12,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}a{color:inherit;text-decoration:n
 .topo nav a,.topo nav button{padding:8px 14px;border-radius:99px;border:0;background:none;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
 .topo nav a:hover,.topo nav button:hover{background:var(--cinza);color:var(--txt)}.topo nav [aria-current]{color:var(--marinho);background:var(--cinza)}
 .topo nav .btn.verde{color:#fff;background:var(--verde)}.conta{font-weight:600;padding:0 8px}
-/* botões: primário (verde), secundário (branco), perigo */
+/* botões */
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:10px 18px;border-radius:12px;border:1px solid var(--borda);background:#fff;color:var(--txt);font:inherit;font-weight:600;cursor:pointer;transition:background .15s,transform .15s}
 .btn:hover{transform:translateY(-1px);background:var(--cinza)}.btn.verde{background:var(--verde);color:#fff;border-color:var(--verde)}.btn.verde:hover{background:#09663a}
 .btn.perigo{background:#fff;color:var(--verm);border-color:#f0b8b4}.btn.perigo:hover{background:var(--verm-c)}.btn.solido{background:var(--verm);color:#fff;border-color:var(--verm)}
@@ -59,7 +59,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}.erro{color:var(--verm);fo
 
 .q-rod{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:14px}.q-rod .preco{font-size:1.1rem}
 .livres{font-size:.85rem;font-weight:600;color:var(--verde)}.livres.zero{color:var(--verm)}.vazio{grid-column:1/-1;text-align:center;padding:48px 0}
-/* painéis e badges */
+/* painéis e etiquetas */
 .painel{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--sombra);border:1px solid var(--borda);margin-top:20px}.auth{max-width:420px;margin:48px auto}
 .badge{padding:3px 12px;border-radius:99px;font-size:.8rem;font-weight:700;white-space:nowrap}
 .confirmada{background:var(--verde-c);color:#0b6a3a}.pendente{background:var(--amar-c);color:#7a5600}.cancelada{background:var(--verm-c);color:#9b1c1c}.concluida{background:#e3e9ff;color:#2b3a9e}
@@ -98,7 +98,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
 @media(max-width:860px){.hero .container,.ficha,.agenda,.duas{grid-template-columns:1fr}.hero-arte{display:none}.adm{grid-template-columns:1fr}.lateral{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.lateral .perfil{margin:0 0 0 auto;border:0}}
 @media(max-width:700px){table.resp thead{display:none}table.resp tr{display:block;border:1px solid var(--borda);border-radius:12px;margin-bottom:10px;padding:6px}table.resp td{display:flex;justify-content:space-between;gap:12px;border:0;padding:6px 8px}table.resp td::before{content:attr(data-label);color:var(--mut);font-weight:600}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.hero-arte{transform:none}}
-/* Novos estados do calendário, slots de horários (Ocupado vs Indisponível) e localização */
+/* calendário, horários e localização */
 .local-tag{font-size:.86rem;font-weight:600;color:var(--marinho);margin:2px 0 4px}
 .cab-horas{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .cal button[aria-disabled=true]{cursor:not-allowed;opacity:.85}
