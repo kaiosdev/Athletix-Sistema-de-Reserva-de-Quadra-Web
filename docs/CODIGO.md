@@ -8,7 +8,53 @@ Este documento explica as partes do código desenvolvidas por cada integrante: o
 | [Kaio Sobral Moreira](#kaio-sobral-moreira-back-end-e-banco-de-dados) | Back-end e banco de dados | B-03, B-04, B-05 |
 | [Matheus Damasceno Glória](#matheus-damasceno-glória-front-end) | Front-end | F-01 a F-05 |
 
-> **Como adicionar a sua parte:** na branch `feature/docs-codigo`, edite este arquivo (✏️) e substitua o "(a preencher)" da sua seção. Para manter tudo padronizado, use os mesmos tópicos: **Problema/Objetivo**, **Solução**, **Como funciona** e **Arquivos**.
+Veja também a [estrutura de pastas](#estrutura-de-pastas) do projeto.
+
+---
+
+## Estrutura de pastas
+
+```
+Athletix-Sistema-de-Reserva-de-Quadra-Web/
+├── server.js              # inicia o Express, serve as telas e liga os módulos da API
+├── config.js              # porta do servidor (PORT, padrão 3000)
+├── db.js                  # conexão com o PostgreSQL (pool da biblioteca pg)
+├── schema.sql             # tabelas, trigger de choque de horário e quadras iniciais
+├── package.json           # dependências e scripts (npm start, npm run criar-admin)
+├── microservices/         # rotas da API, uma pasta por assunto
+│   ├── auth/routes.js     #   cadastro, login, logout e usuário logado
+│   ├── quadras/routes.js  #   CRUD de quadras e disponibilidade por data
+│   ├── reservas/routes.js #   CRUD de reservas, cancelamento e regras de horário
+│   └── usuarios/routes.js #   gestão de usuários (somente administrador)
+├── utils/
+│   ├── auth.js            # middlewares: autenticar, exigirAdmin e validarId
+│   └── date.js            # funções de data e hora: hoje, agora, paraMinutos...
+├── scripts/
+│   └── criar-admin.js     # cria o primeiro administrador
+├── public/                # front-end (HTML, CSS e JavaScript)
+│   ├── index.html         #   página inicial com busca e filtros
+│   ├── login.html         #   login
+│   ├── cadastro.html      #   cadastro
+│   ├── pages/             #   quadra.html, minhas-reservas.html e admin.html
+│   ├── css/global.css     #   estilos e responsividade
+│   └── js/                #   scripts das telas
+│       ├── dados.js       #     função api() com fetch e token; acesso aos dados
+│       ├── auth.js        #     cabeçalho, rodapé, login e cadastro
+│       ├── home.js        #     página inicial
+│       ├── quadra.js      #     calendário e horários da quadra
+│       ├── reservas.js    #     minhas reservas e cancelamento
+│       ├── admin.js       #     painel do administrador
+│       └── arte.js        #     desenho da modalidade ou foto da quadra
+└── docs/                  # documentação
+    ├── BACKLOG.md         #   Kanban, Git Flow e divisão de tarefas
+    ├── ROTAS.md           #   especificação das rotas da API
+    ├── MODELO_RELACIONAL.md # DER e modelo relacional
+    ├── CODIGO.md          #   este arquivo
+    ├── Relatorio.pdf      #   relatório técnico
+    └── wireframes/        #   wireframes das telas
+```
+
+**Como as camadas se ligam:** as telas de `public/` chamam a API pela função `api()` de `public/js/dados.js`; o `server.js` encaminha cada `/api/...` para o módulo certo em `microservices/`; os módulos usam os middlewares de `utils/auth.js` e as funções de `utils/date.js` e acessam o banco pelo `db.js`.
 
 ---
 
