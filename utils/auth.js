@@ -40,4 +40,12 @@ function exigirAdmin(req, res, next) {
     next();
 }
 
-module.exports = { autenticar, exigirAdmin, lerToken };
+// Garante que o :id da rota é um inteiro positivo (senão o banco gera erro 500)
+function validarId(req, res, next, id) {
+    if (!/^[1-9]\d*$/.test(id) || Number(id) > 2147483647) {
+        return res.status(400).json({ erro: 'O id informado deve ser um número inteiro positivo.' });
+    }
+    next();
+}
+
+module.exports = { autenticar, exigirAdmin, lerToken, validarId };
