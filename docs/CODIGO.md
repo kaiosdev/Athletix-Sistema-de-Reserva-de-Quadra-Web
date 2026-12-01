@@ -257,4 +257,113 @@ Duas reservas não podem ocupar a mesma quadra no mesmo horário.
 
 ## Matheus Damasceno Glória: front-end
 
-*(a preencher)*
+### F-01 e F-05: Base do front-end, cliente da API e responsividade
+
+**Objetivo**
+
+Construir a base visual e estrutural do sistema em HTML, CSS e JavaScript puros, centralizando a comunicação com a API e garantindo adaptação a diferentes tamanhos de tela.
+
+**Solução**
+
+- Folha de estilos única (`css/global.css`) com variáveis de cores, componentes reutilizáveis e regras responsivas para desktop, tablet e celular.
+- Camada centralizada (`js/dados.js`) que encapsula todas as chamadas `fetch()` para `/api/*`.
+
+**Como funciona**
+
+- A função `api()` injeta automaticamente o cabeçalho `Authorization: Bearer <token>` a partir da sessão salva no `localStorage` e encerra a sessão caso o servidor responda **401**.
+- As datas são formatadas localmente (`fmtISO`) para evitar deslocamentos de fuso horário na comunicação com o banco.
+- Para manter o esquema do PostgreSQL intacto, localização, status ativo/inativo e foto da quadra (em Base64) são estruturados e extraídos da coluna `descricao`.
+- No CSS, grids e formulários se reorganizam automaticamente abaixo de `768px`, e tabelas administrativas viram cartões legíveis em telas menores.
+
+**Arquivos**
+
+| Arquivo | Função |
+|---|---|
+| `public/css/global.css` | Design system, temas, acessibilidade e regras responsivas |
+| `public/js/dados.js` | Cliente HTTP da API e formatação de dados |
+| `public/js/arte.js` | Renderização de fotos reais ou ilustrações SVG das modalidades |
+
+---
+
+### F-02: Autenticação, layout compartilhado e controle de acesso
+
+**Objetivo**
+
+Permitir cadastro e login de usuários, manter o cabeçalho padronizado e proteger páginas restritas por perfil.
+
+**Solução**
+
+- Telas dedicadas de entrada (`login.html`) e criação de conta (`cadastro.html`) com validação antes do envio.
+- Script compartilhado (`js/auth.js`) carregado em todas as páginas.
+
+**Como funciona**
+
+- `montarLayout()` gera dinamicamente o menu superior e o rodapé conforme o estado de login e o perfil (`cliente` ou `admin`), evitando repetição de HTML.
+- Páginas que definem o atributo `data-perfil` no `<body>` redirecionam automaticamente usuários não autenticados ou sem permissão para o login.
+- Caso um visitante tente reservar uma quadra antes de entrar, o endereço da quadra fica salvo no `sessionStorage` para retorná-lo direto após o login.
+- O botão **Sair** chama `/api/auth/logout` e limpa os dados locais da sessão.
+
+**Arquivos**
+
+| Arquivo | Função |
+|---|---|
+| `public/login.html` | Formulário de autenticação com opção de exibir/ocultar senha |
+| `public/cadastro.html` | Formulário de cadastro de novos clientes |
+| `public/js/auth.js` | Menu dinâmico, guarda de rotas, avisos e envio de login/cadastro |
+
+---
+
+### F-03: Vitrine pública e painel administrativo de quadras
+
+**Objetivo**
+
+Exibir o catálogo de quadras com busca e filtros para os jogadores e oferecer ao administrador o gerenciamento completo do espaço esportivo.
+
+**Solução**
+
+- Página inicial (`index.html`) com busca instantânea por nome ou bairro, filtro por modalidade, faixa de preço e disponibilidade no dia.
+- Painel administrativo (`pages/admin.html`) com visão geral (KPIs e gráfico por modalidade), CRUD de quadras, controle de reservas e gestão de usuários.
+
+**Como funciona**
+
+- Na home (`js/home.js`), o sistema cruza as quadras cadastradas com as reservas ativas do dia para indicar quantos horários ainda estão livres hoje.
+- No painel admin (`js/admin.js`), o administrador pode cadastrar, editar, desativar ou excluir quadras, além de selecionar uma foto do dispositivo que é comprimida via `<canvas>` antes do envio.
+- Quando uma quadra possui reservas vinculadas e o banco recusa a exclusão (`ON DELETE RESTRICT`), a interface orienta o uso da opção **Desativar** para preservar o histórico.
+
+**Arquivos**
+
+| Arquivo | Função |
+|---|---|
+| `public/index.html` | Vitrine inicial com barra de pesquisa e filtros |
+| `public/js/home.js` | Filtragem em tempo real e cálculo de horários livres hoje |
+| `public/pages/admin.html` | Estrutura do painel administrativo e modais de cadastro/edição |
+| `public/js/admin.js` | Indicadores, CRUD de quadras com upload de imagem, reservas e usuários |
+
+---
+
+### F-04: Calendário de disponibilidade e gestão de reservas
+
+**Objetivo**
+
+Permitir que o cliente visualize datas e horários disponíveis, realize reservas em blocos contínuos e acompanhe ou cancele seus agendamentos.
+
+**Solução**
+
+- Página de detalhes da quadra (`pages/quadra.html`) com calendário mensal interativo e modal de revisão antes da confirmação.
+- Área do cliente (`pages/minhas-reservas.html`) com destaque para a próxima partida e histórico filtrável.
+
+**Como funciona**
+
+- `js/quadra.js` classifica os dias do mês em cinco estados visuais (disponível, poucos horários, sem disponibilidade, passado e selecionado) e diferencia horários **ocupados** de horários **já encerrados** no dia atual.
+- O jogador pode selecionar um ou mais horários seguidos, com cálculo automático do período (`horaInicio` até `horaFim`) e do valor total antes de abrir o `<dialog>` de revisão.
+- Em `js/reservas.js`, reservas futuras exibem a situação **Ativa**, reservas antigas são mostradas como **Concluída** e o cancelamento é permitido mediante confirmação até 2 horas antes do início da partida.
+
+**Arquivos**
+
+| Arquivo | Função |
+|---|---|
+| `public/pages/quadra.html` | Ficha técnica da quadra, calendário e modal de revisão |
+| `public/js/quadra.js` | Lógica do calendário, seleção contínua de horários e envio da reserva |
+| `public/pages/minhas-reservas.html` | Página de acompanhamento das reservas do cliente |
+| `public/js/reservas.js` | Listagem, filtros por situação e cancelamento com confirmação |
+
