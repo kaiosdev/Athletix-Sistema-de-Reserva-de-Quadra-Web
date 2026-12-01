@@ -50,6 +50,8 @@ Limite: no máximo 2 cartões em andamento por pessoa.
 | D-02 | DER e modelo relacional | Kevily | `feature/docs-der` | Alta | 28/11 |
 | D-03 | `README.md` com instalação e execução | Kevily | `feature/docs-readme` | Alta | 28/11 |
 | D-04 | Especificação das rotas: métodos, URLs, payloads e respostas | Kevily | `feature/docs-rotas` | Alta | 29/11 |
+| D-01 | Wireframes das telas (alinhar com Matheus) | Kevily | `feature/docs-wireframes` | Alta | 27/11 |
+| D-05 | Relatório técnico: capa, introdução, justificativa, requisitos e anexos | Kevily | `feature/docs-relatorio` | Alta | 29/11 |
 
 ### Concluído
 
