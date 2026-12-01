@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../../db');
-const { dataBR, paraMinutos, horaValida, dataValida, hoje } = require('../../utils/date');
+const { dataBR, paraMinutos, horaValida, dataValida, hoje, agora } = require('../../utils/date');
 const { autenticar, exigirAdmin, validarId } = require('../../utils/auth');
 
 //valida o :id antes de chegar nas rotas
@@ -49,6 +49,10 @@ function validarPeriodo({ data, horaInicio, horaFim }) {
         return 'O horário de fim deve ser posterior ao horário de início.';
     }
     if (data < hoje()) return 'Não é possível reservar em uma data passada.';
+    // B-02: no dia de hoje, o horário de início não pode já ter passado
+    if (data === hoje() && paraMinutos(horaInicio) <= paraMinutos(agora())) {
+        return 'Não é possível reservar em um horário que já passou.';
+    }
     return null;
 }
 
