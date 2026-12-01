@@ -6,7 +6,7 @@ Este documento explica as partes do código desenvolvidas por cada integrante: o
 |---|---|---|
 | [Kevily da Silva Oliveira](#kevily-da-silva-oliveira-validações-da-api) | Validações da API e documentação | B-01, B-02, D-01 a D-05 |
 | [Kaio Sobral Moreira](#kaio-sobral-moreira-back-end-e-banco-de-dados) | Back-end e banco de dados | B-03, B-04, B-05 |
-| [Matheus Damasceno Glória](#matheus-damasceno-glória-front-end) | Front-end | *(a preencher)* |
+| [Matheus Damasceno Glória](#matheus-damasceno-glória-front-end) | Front-end | F-01 a F-05 |
 
 > **Como adicionar a sua parte:** na branch `feature/docs-codigo`, edite este arquivo (✏️) e substitua o "(a preencher)" da sua seção. Para manter tudo padronizado, use os mesmos tópicos: **Problema/Objetivo**, **Solução**, **Como funciona** e **Arquivos**.
 
