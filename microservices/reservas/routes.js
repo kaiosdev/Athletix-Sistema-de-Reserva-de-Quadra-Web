@@ -46,13 +46,12 @@ function validarPeriodo({ data, horaInicio, horaFim }) {
         return 'O horário de fim deve ser posterior ao horário de início.';
     }
     if (data < hoje()) return 'Não é possível reservar em uma data passada.';
-    return null;
-}
-
-    // No dia de hoje, o horário de início não pode já ter passado
+    // B-02: no dia de hoje, o horário de início não pode já ter passado
     if (data === hoje() && paraMinutos(horaInicio) <= paraMinutos(agora())) {
         return 'Não é possível reservar em um horário que já passou.';
     }
+    return null;
+}
 
 // Regra de negócio: existe reserva ativa na mesma quadra/data com horário sobreposto?
 async function existeConflito(quadraId, data, horaInicio, horaFim, ignorarId) {
