@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Entrar · Atletix</title>
+        <link rel="stylesheet" href="css/global.css">
+    </head>
+    <body data-base="" >
+        <main class="auth painel">
+            <h1>Entrar</h1>
+            <form id="form-login" novalidate>
+                <label for="email">E-mail</label><!-- email login, fui testando ja tem os testes -->
+                    <input id="email" type="email" autocomplete="username">
+                <label for="senha">Senha</label>
+                <div style="display:flex;gap:8px">
+                    <input id="senha" type="password" autocomplete="current-password"><!--não esquecendo pequenas coisinhas de IHC -->
+                    <button type="button" class="btn" id="ver" aria-label="Mostrar senha">👁</button>
+                </div>
+                <p class="erro" id="erro" role="alert"></p>
+                <button class="btn verde" style="width:100%">Entrar</button>
+            </form>
+            <p>Ainda não tem conta? <a href="cadastro.html"><u>Cadastre-se</u></a></p>
+        </main>
+<script src="js/dados.js"></script>
+<script src="js/auth.js"></script>
+</body></html>

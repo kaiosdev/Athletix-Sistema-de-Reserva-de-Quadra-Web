@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Painel · Atletix</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body data-base="../" data-perfil="admin" data-layout="admin">
+  <div class="adm">
+    <aside class="lateral">
+      <a class="logo" href="../index.html">
+        <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true">
+          <rect x="1" y="4" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M13 4v18" stroke="currentColor" stroke-width="2"/>
+          <circle cx="13" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>Atletix
+      </a>
+      <a href="#painel" aria-current="page">Visão geral</a>
+      <a href="#quadras">Quadras</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#usuarios">Usuários</a>
+      <div class="perfil">
+        <strong id="adm-nome">Administrador</strong>
+        <button id="sair">Sair</button>
+      </div>
+    </aside>
+
+    <main>
+      <section id="painel">
+        <h1>Visão geral</h1>
+        <div class="kpis" id="kpis"></div>
+        <div class="duas">
+          <div class="painel">
+            <h2 style="margin-top:0">Reservas por modalidade</h2>
+            <div id="grafico"></div>
+          </div>
+          <div class="painel">
+            <h2 style="margin-top:0">Próximas reservas ativas</h2>
+            <div id="proximas-adm"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quadras" hidden>
+        <div class="barra" style="align-items:center">
+          <h1 style="margin:0;flex:1">Quadras</h1>
+          <button class="btn verde" id="nova-q">+ Adicionar quadra</button>
+        </div>
+        <div class="grade" id="q-lista"></div>
+      </section>
+
+      <section id="reservas" hidden>
+        <h1>Reservas</h1>
+        <div class="barra">
+          <label for="f-busca" style="position:absolute;left:-999px">Buscar reserva</label>
+          <input id="f-busca" type="search" placeholder="Buscar por cliente ou quadra">
+          <label for="f-st" style="position:absolute;left:-999px">Situação</label>
+          <select id="f-st">
+            <option value="">Todas as situações</option>
+            <option value="ativa">Ativa</option>
+            <option value="concluida">Concluída</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="painel" style="overflow-x:auto">
+          <table class="resp">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Quadra</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Valor</th>
+                <th>Situação</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="r-lista"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="usuarios" hidden>
+        <div class="barra" style="align-items:center">
+          <h1 style="margin:0;flex:1">Usuários</h1>
+          <button class="btn verde" id="novo-u">+ Novo usuário</button>
+        </div>
+        <div class="painel" style="overflow-x:auto">
+          <table class="resp">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Perfil</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="u-lista"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Quadra -->
+  <dialog id="dlg-q">
+    <h2 id="fq-titulo"></h2>
+    <form id="form-q">
+      <input type="hidden" id="fq-id">
+      <div class="campo">
+        <label for="fq-nome">Nome da quadra</label>
+        <input id="fq-nome" required placeholder="Ex: Arena Central">
+      </div>
+
+      <div class="duas">
+        <div class="campo">
+          <label for="fq-mod">Modalidade</label>
+          <select id="fq-mod"></select>
+        </div>
+        <div class="campo">
+          <label for="fq-local">Localização / Bairro</label>
+          <input id="fq-local" required placeholder="Ex: Centro · Av. Eduardo Ribeiro">
+        </div>
+      </div>
+      <div class="duas">
+        <div class="campo">
+          <label for="fq-tam">Dimensões</label>
+          <input id="fq-tam" placeholder="Ex: 28m x 15m">
+        </div>
+        <div class="campo">
+          <label for="fq-val">Valor por hora (R$)</label>
+          <input id="fq-val" type="number" min="1" step="0.01" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="fq-arquivo">Foto da quadra <small class="mut">(JPG, PNG ou WebP)</small></label>
+        <input id="fq-arquivo" type="file" accept="image/*">
+        <input type="hidden" id="fq-img">
+        <div id="fq-preview" style="margin-top:8px"></div>
+      </div>
+
+
+      <div class="campo">
+        <label for="fq-desc">Descrição e estrutura</label>
+        <textarea id="fq-desc" rows="3" placeholder="Piso, iluminação, vestiários, estacionamento..."></textarea>
+      </div>
+      <p class="erro" id="fq-erro" role="alert"></p>
+      <div class="acoes">
+        <button type="button" class="btn" id="fq-fechar">Cancelar</button>
+        <button class="btn verde">Salvar quadra</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Usuário -->
+  <dialog id="dlg-u">
+    <h2 id="fu-titulo"></h2>
+    <form id="form-u">
+      <input type="hidden" id="fu-id">
+      <div class="campo">
+        <label for="fu-nome">Nome completo</label>
+        <input id="fu-nome" required>
+      </div>
+      <div class="campo">
+        <label for="fu-email">E-mail</label>
+        <input id="fu-email" type="email" required>
+      </div>
+      <div class="duas">
+        <div class="campo">
+          <label for="fu-perfil">Perfil de acesso</label>
+          <select id="fu-perfil">
+            <option value="cliente">Cliente</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fu-senha">Senha <small class="mut" id="fu-senha-dica"></small></label>
+          <input id="fu-senha" type="password" minlength="6">
+        </div>
+      </div>
+      <p class="erro" id="fu-erro" role="alert"></p>
+      <div class="acoes">
+        <button type="button" class="btn" id="fu-fechar">Cancelar</button>
+        <button class="btn verde">Salvar usuário</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/dados.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/arte.js"></script>
+  <script src="../js/admin.js"></script>
+  
+</body>
+</html>

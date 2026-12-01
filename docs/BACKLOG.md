@@ -45,6 +45,13 @@ Limite: no máximo 2 cartões em andamento por pessoa.
 
 | ID | Tarefa | Responsável | Branch | Prioridade | Prazo |
 |---|---|---|---|---|---|
+| B-01 | Retornar 400 quando o id da rota não for um número (hoje retorna 500) | Kevily | `feature/validar-id` | Média | 28/11 |
+| B-02 | Impedir reserva em horário que já passou no dia atual | Kevily | `feature/validar-horario` | Média | 28/11 |
+| D-02 | DER e modelo relacional | Kevily | `feature/docs-der` | Alta | 28/11 |
+| D-03 | `README.md` com instalação e execução | Kevily | `feature/docs-readme` | Alta | 28/11 |
+| D-04 | Especificação das rotas: métodos, URLs, payloads e respostas | Kevily | `feature/docs-rotas` | Alta | 29/11 |
+| D-01 | Wireframes das telas (alinhar com Matheus) | Kevily | `feature/docs-wireframes` | Alta | 27/11 |
+| D-05 | Relatório técnico: capa, introdução, justificativa, requisitos e anexos | Kevily | `feature/docs-relatorio` | Alta | 29/11 |
 
 ### Concluído
 
@@ -54,6 +61,14 @@ Limite: no máximo 2 cartões em andamento por pessoa.
 | B-04 | `schema.sql` com tabelas, trigger e dados iniciais | Kaio |
 | B-05 | Servidor Express e conexão com o PostgreSQL | Kaio |
 | B-03 | Rotas de autenticação, quadras, usuários e reservas (release 0.4.0) | Kaio |
+| F-01 | Base do front: `global.css`, menu e cliente da API em JavaScript | Matheus |
+| F-02 | Tela de login e cadastro, guardando o token e com botão de sair | Matheus |
+| F-03 | Tela de quadras: listagem para todos, cadastro, foto e edição para o administrador | Matheus |
+| F-04 | Tela de reservas: calendário, disponibilidade, listagem, filtros e cancelamento | Matheus |
+| F-05 | Responsividade das telas | Matheus |
+| F-06 | Tela de usuários (somente administrador), feita junto com o painel admin | Matheus / Kevily |
+
+
 
 ## Git Flow
 

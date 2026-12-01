@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quadra · Atletix</title>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body data-base="../">
+  <main class="container" id="conteudo">
+    <nav class="migalha" aria-label="Você está em">
+      <a href="../index.html">Quadras</a> / <span id="migalha"></span>
+    </nav>
+
+    <section class="card ficha">
+      <div class="q-img" id="capa"></div>
+      <div class="corpo" id="info"></div>
+    </section>
+
+    <section class="painel agenda" aria-label="Reservar horário">
+      <div>
+        <div class="cab-cal">
+          <button class="btn peq" id="ant" aria-label="Mês anterior">◀</button>
+          <h2 id="mes-titulo"></h2>
+          <button class="btn peq" id="prox" aria-label="Próximo mês">▶</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <ul class="legenda" aria-label="Legenda de disponibilidade dos dias">
+          <li><i style="background:var(--verde-c);border:1px solid #9ad8b6"></i>Disponível</li>
+          <li><i style="background:var(--amar-c);border:1px solid #ecc96b"></i>Poucos horários</li>
+          <li><i style="background:var(--verm-c);border:1px solid #f0b8b4"></i>Sem disponibilidade</li>
+          <li><i style="background:#e3e8ef"></i>Indisponível</li>
+          <li><i style="background:var(--azul)"></i>Selecionado</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="cab-horas">
+          <h2 id="dia-titulo" style="text-transform:capitalize;margin:0"></h2>
+          <span class="mut" id="dica-horas">Clique em 1 ou mais horários seguidos</span>
+        </div>
+
+        <div class="horas" id="horas"></div>
+
+        <ul class="legenda" id="legenda-horas" hidden aria-label="Legenda dos horários">
+          <li><i style="background:#fff;border:1.5px solid var(--verde)"></i>Disponível</li>
+          <li><i style="background:var(--verde)"></i>Selecionado</li>
+          <li><i style="background:var(--verm-c);border:1px solid #f0b8b4"></i>Ocupado</li>
+          <li><i style="background:var(--cinza);border:1px solid var(--borda)"></i>Indisponível</li>
+        </ul>
+
+        <div class="resumo" id="resumo" aria-live="polite"></div>
+
+        <div class="acoes">
+          <button class="btn" id="limpar" disabled>Limpar seleção</button>
+          <button class="btn verde" id="reservar" disabled>Revisar reserva</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-rev">
+    <h2>Revise sua reserva</h2>
+    <dl class="lista" id="rev-dados"></dl>
+    <p class="mut" style="font-size:.9rem;margin-top:14px">
+      Sua reserva será confirmada imediatamente no sistema. Você poderá cancelá-la com até <strong>2 horas de antecedência</strong> em "Minhas reservas".
+    </p>
+    <p class="erro" id="rev-erro" role="alert"></p>
+    <div class="acoes">
+      <button class="btn" id="rev-voltar">Voltar</button>
+      <button class="btn verde" id="enviar">Confirmar reserva</button>
+    </div>
+  </dialog>
+
+  <script src="../js/dados.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/arte.js"></script>
+  <script src="../js/quadra.js"></script>
+</body>
+</html>
