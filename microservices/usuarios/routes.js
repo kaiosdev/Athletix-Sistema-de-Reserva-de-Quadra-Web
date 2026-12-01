@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../../db');
 const { dataBR } = require('../../utils/date');
-const { autenticar, exigirAdmin } = require('../../utils/auth');
+const { autenticar, exigirAdmin, validarId } = require('../../utils/auth');
+
+// valida o :id antes de chegar nas rotas
+router.param('id', validarId);
 
 // Todas as rotas de usuários são restritas ao administrador
 router.use(autenticar, exigirAdmin);

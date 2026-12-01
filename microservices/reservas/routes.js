@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../../db');
 const { dataBR, paraMinutos, horaValida, dataValida, hoje } = require('../../utils/date');
-const { autenticar, exigirAdmin } = require('../../utils/auth');
+const { autenticar, exigirAdmin, validarId } = require('../../utils/auth');
+
+//valida o :id antes de chegar nas rotas
+router.param('id', validarId);
 
 // Todas as rotas de reservas exigem login
 router.use(autenticar);
