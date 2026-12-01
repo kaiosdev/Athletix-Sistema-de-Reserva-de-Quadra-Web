@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../../db');
-const { dataBR, paraMinutos, horaValida, dataValida, hoje } = require('../../utils/date');
+const { dataBR, paraMinutos, horaValida, dataValida, hoje, agora } = require('../../utils/date');
 const { autenticar, exigirAdmin } = require('../../utils/auth');
 
 // Todas as rotas de reservas exigem login
@@ -48,6 +48,11 @@ function validarPeriodo({ data, horaInicio, horaFim }) {
     if (data < hoje()) return 'Não é possível reservar em uma data passada.';
     return null;
 }
+
+    // No dia de hoje, o horário de início não pode já ter passado
+    if (data === hoje() && paraMinutos(horaInicio) <= paraMinutos(agora())) {
+        return 'Não é possível reservar em um horário que já passou.';
+    }
 
 // Regra de negócio: existe reserva ativa na mesma quadra/data com horário sobreposto?
 async function existeConflito(quadraId, data, horaInicio, horaFim, ignorarId) {
