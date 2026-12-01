@@ -32,4 +32,10 @@ function hoje() {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
-module.exports = { dataBR, paraMinutos, horaValida, dataValida, hoje };
+// Hora atual no formato HH:MM (horário local do servidor)
+function agora() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
+module.exports = { dataBR, paraMinutos, horaValida, dataValida, hoje, agora };
